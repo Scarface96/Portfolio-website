@@ -113,7 +113,9 @@
     const y = v => T + (max - v) * (H - T - B) / max;
     [0, 10, 20].forEach(v => { el('line', {x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'g'}, svg); txt(svg, L - 8, y(v) + 4, v + '%', 'ax', 'end'); });
     el('line', {x1: L, x2: W - R, y1: y(6.11), y2: y(6.11), class: 'thr'}, svg);
-    txt(svg, W - R, y(6.11) - 7, 'before the change · 6.1%', 'ax amber', 'end');
+    const leg = txt(svg, W - R, 16, 'before the change · 6.1%', 'ax amber', 'end');
+    let lx = W - R - 150; try { const bb = leg.getBBox(); if (bb.width) lx = bb.x; } catch (e) {}
+    el('line', {x1: lx - 28, x2: lx - 8, y1: 12, y2: 12, class: 'thr'}, svg);
     const tip = tipFor(screen); let cur = 'All channels';
     const bars = BANDS.map((b, i) => {
       const cx = L + bw * i + bw / 2, w = bw * .5;
@@ -166,7 +168,7 @@
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return; io.disconnect();
       const t0 = performance.now(), dur = 1400;
-      const step = t => { const p = Math.min(1, (t - t0) / dur), k = 1 - Math.pow(1 - p, 3); n.innerHTML = fmt(to * k); if (p < 1) requestAnimationFrame(step); };
+      const step = t => { const p = Math.max(0, Math.min(1, (t - t0) / dur)), k = 1 - Math.pow(1 - p, 3); n.innerHTML = fmt(to * k); if (p < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }), {threshold: .6});
     io.observe(n);
