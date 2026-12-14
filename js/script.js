@@ -44,7 +44,7 @@
     const so = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting){ $$('.nav-links a').forEach(a => a.classList.remove('active')); navMap[e.target.id] && navMap[e.target.id].classList.add('active'); }
     }), {rootMargin:'-45% 0px -50% 0px'});
-    ['ops','reel','work','about','toolkit','contact'].forEach(id => so.observe(document.getElementById(id)));
+    ['about','experience','ops','live','reel','work','toolkit','contact'].forEach(id => { const el = document.getElementById(id); if (el) so.observe(el); });
 
     /* gentle lift-in for blocks below the fold (visible at rest, transform only) */
     if (!reduce){
