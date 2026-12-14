@@ -37,6 +37,8 @@ const PROJECTS = [
         "cap": "Which breakdowns the rule catches, and what to do next"
       }
     ],
+    "video": "media/fleet/video.mp4",
+    "vkind": "recording",
     "liveLabel": "Live dashboard"
   },
   {
@@ -74,6 +76,8 @@ const PROJECTS = [
         "cap": "What fills the import yard, and the rail scenario"
       }
     ],
+    "video": "media/port/video.mp4",
+    "vkind": "recording",
     "liveLabel": "Live dashboard"
   },
   {
@@ -111,6 +115,8 @@ const PROJECTS = [
         "cap": "Roll rates, portfolio at risk and recommendations"
       }
     ],
+    "video": "media/loan/video.mp4",
+    "vkind": "recording",
     "liveLabel": "Live dashboard"
   },
   {
