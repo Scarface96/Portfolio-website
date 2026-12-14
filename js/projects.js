@@ -3,6 +3,117 @@
    with data-open="<slug>". */
 const PROJECTS = [
   {
+    "slug": "fleet",
+    "title": "Fleet Remote Monitoring",
+    "kick": "Operations analytics · SQL, Python",
+    "stack": [
+      "SQL",
+      "Python",
+      "pandas",
+      "SQLite",
+      "pytest"
+    ],
+    "desc": "Three months of hourly sensor data from 40 underground mining machines at four sites. SQL KPIs show where the fleet loses time, and a sensor drift rule flagged 74% of breakdowns in advance, a median of 27 hours early. Electrical and tyre faults give no warning, so they need inspections instead. Synthetic data with a fixed seed.",
+    "repo": "https://github.com/Scarface96/fleet-remote-monitoring-analytics",
+    "live": "https://scarface96.github.io/fleet-remote-monitoring-analytics/",
+    "cover": "media/fleet/cover.webp",
+    "gallery": [
+      {
+        "src": "media/fleet/01.webp",
+        "w": 1032,
+        "h": 664,
+        "cap": "Headline KPIs and one real alert, 37 hours before a breakdown"
+      },
+      {
+        "src": "media/fleet/02.webp",
+        "w": 1032,
+        "h": 506,
+        "cap": "Where the hours are lost: sites, machine types and components"
+      },
+      {
+        "src": "media/fleet/03.webp",
+        "w": 1032,
+        "h": 472,
+        "cap": "Which breakdowns the rule catches, and what to do next"
+      }
+    ],
+    "liveLabel": "Live dashboard"
+  },
+  {
+    "slug": "port",
+    "title": "Port Terminal Operations",
+    "kick": "Logistics analytics · SQL, Python",
+    "stack": [
+      "SQL",
+      "Python",
+      "pandas",
+      "SQLite",
+      "pytest"
+    ],
+    "desc": "A year at a four-berth container terminal: 1,108 vessel calls and 507,921 import boxes. Ships waited 6.3 times as long once berths passed 80% occupancy, and a scenario shows that clearing rail boxes as fast as trucks would cut days with the yard over 85% full from 7 to 1. Synthetic data with a fixed seed.",
+    "repo": "https://github.com/Scarface96/port-terminal-operations-analytics",
+    "live": "https://scarface96.github.io/port-terminal-operations-analytics/",
+    "cover": "media/port/cover.webp",
+    "gallery": [
+      {
+        "src": "media/port/01.webp",
+        "w": 1032,
+        "h": 627,
+        "cap": "Headline KPIs and berth occupancy through the year"
+      },
+      {
+        "src": "media/port/02.webp",
+        "w": 1032,
+        "h": 564,
+        "cap": "Waiting time, crane productivity and shipping line reliability"
+      },
+      {
+        "src": "media/port/03.webp",
+        "w": 1032,
+        "h": 443,
+        "cap": "What fills the import yard, and the rail scenario"
+      }
+    ],
+    "liveLabel": "Live dashboard"
+  },
+  {
+    "slug": "loan",
+    "title": "Loan Book Risk Analysis",
+    "kick": "Credit risk · SQL, Python",
+    "stack": [
+      "SQL",
+      "Python",
+      "pandas",
+      "SQLite",
+      "pytest"
+    ],
+    "desc": "A credit risk review of 16,941 consumer loans after the lender lowered its minimum credit score from 600 to 560. Vintage curves show the new 560-599 band ran at 16.1% early arrears and explains the whole rise, while month-end PAR30 hid it. Roll rates and risk by channel complete the picture. Synthetic data with a fixed seed.",
+    "repo": "https://github.com/Scarface96/loan-book-risk-analysis",
+    "live": "https://scarface96.github.io/loan-book-risk-analysis/",
+    "cover": "media/loan/cover.webp",
+    "gallery": [
+      {
+        "src": "media/loan/01.webp",
+        "w": 1032,
+        "h": 603,
+        "cap": "Headline KPIs and the credit policy change"
+      },
+      {
+        "src": "media/loan/02.webp",
+        "w": 1032,
+        "h": 519,
+        "cap": "Vintage curves and risk by channel and score band"
+      },
+      {
+        "src": "media/loan/03.webp",
+        "w": 1032,
+        "h": 531,
+        "cap": "Roll rates, portfolio at risk and recommendations"
+      }
+    ],
+    "liveLabel": "Live dashboard"
+  },
+  {
     "slug": "churn",
     "title": "Bank Customer Churn Classification",
     "kick": "Machine learning · Python",

@@ -27,6 +27,18 @@ The portfolio is designed to highlight a blend of **data analysis, frontend deve
 
 ---
 
+## 🆕 New Case Files
+
+Three end-to-end analytics studies, each with SQL, Python, tests, CI and a live dashboard (synthetic data, fixed seed):
+
+| Project | Headline | Links |
+|---|---|---|
+| **Fleet Remote Monitoring** | A sensor drift rule flagged 74% of mining machine breakdowns, a median 27 hours early | [Dashboard](https://scarface96.github.io/fleet-remote-monitoring-analytics/) · [Repo](https://github.com/Scarface96/fleet-remote-monitoring-analytics) |
+| **Port Terminal Operations** | Ships waited 6.3 times as long once berths were 80% busy | [Dashboard](https://scarface96.github.io/port-terminal-operations-analytics/) · [Repo](https://github.com/Scarface96/port-terminal-operations-analytics) |
+| **Loan Book Risk Analysis** | The new 560-599 credit score band ran at 16.1% early arrears and explains the whole rise | [Dashboard](https://scarface96.github.io/loan-book-risk-analysis/) · [Repo](https://github.com/Scarface96/loan-book-risk-analysis) |
+
+---
+
 ## 🚀 What You’ll Find Here
 
 - 📊 **Data & Analytics Projects** — dashboards, insights, reporting, Python, SQL, Excel and business intelligence work.

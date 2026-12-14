@@ -26,6 +26,7 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#top" aria-label="Tony Mulunda, back to top"><span class="brand-mark">TM</span><span class="brand-name">Tony Mulunda</span></a>
     <nav class="nav-links" id="navlinks" aria-label="Sections">
+      <a href="#ops" data-sec="ops">New<span class="nav-new" aria-hidden="true"></span></a>
       <a href="#reel" data-sec="reel">Reel</a>
       <a href="#work" data-sec="work">Work</a>
       <a href="#about" data-sec="about">About</a>
@@ -47,6 +48,7 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="eyebrow"><span class="pulse" aria-hidden="true"></span>Open to roles and freelance work</span>
+      <a class="hero-new" href="#ops"><b>New</b>3 case files: mining fleet, port terminal, loan book <span aria-hidden="true">→</span></a>
       <h1 class="hero-name"><span class="line"><span>Tony</span></span><span class="line"><span>Mulunda</span></span></h1>
       <p class="role"><span aria-hidden="true">role =</span><span class="role-text" id="role" aria-hidden="true">"Data Analyst"</span><span class="sr-only">Data Analyst, BI Developer and Front-End Developer</span></p>
       <p class="lede">I turn raw data into clear business decisions, and build the web interfaces people use to act on them.</p>
@@ -67,11 +69,116 @@
   </div>
   <div class="wrap">
     <div class="kpis">
-      <div class="kpi"><span class="kpi-num" data-count="29">29</span><span class="kpi-label">public repositories on GitHub</span></div>
+      <div class="kpi"><span class="kpi-num" data-count="34">34</span><span class="kpi-label">public repositories on GitHub</span></div>
       <div class="kpi"><span class="kpi-num" data-count="829" data-suffix="K+">829<em>K+</em></span><span class="kpi-label">sales records modelled in Power BI</span></div>
       <div class="kpi"><span class="kpi-num" data-count="62" data-suffix="%">62<em>%</em></span><span class="kpi-label">of bank churners caught in the riskiest fifth</span></div>
       <div class="kpi"><span class="kpi-num" data-count="278">278</span><span class="kpi-label">countries charted, 1750 to 2021</span></div>
     </div>
+  </div>
+</section>
+
+<!-- NEW CASE FILES -->
+<section class="sec ops" id="ops" aria-labelledby="opsTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sql"><span class="kw">SELECT</span> * <span class="kw">FROM</span> projects <span class="kw">WHERE</span> status = 'new' <span class="kw">ORDER BY</span> shipped <span class="kw">DESC</span>;</p>
+        <h2 class="sec-title" id="opsTitle">New case files<span class="new-badge" aria-hidden="true">New</span></h2>
+      </div>
+      <p class="sec-sub">Three end-to-end studies of where operations and lending teams lose time and money. Each one runs SQL and Python over a realistic simulated dataset, is covered by tests, and ends in a live dashboard.</p>
+    </div>
+
+    <nav class="ops-index reveal" aria-label="New case files">
+      <a href="#case-fleet" class="on"><span class="mono">01</span>Mining fleet</a>
+      <a href="#case-port"><span class="mono">02</span>Port terminal</a>
+      <a href="#case-loan"><span class="mono">03</span>Loan book</a>
+    </nav>
+
+    <article class="case reveal" id="case-fleet" data-case="fleet" aria-labelledby="caseFleetT">
+      <div class="case-copy">
+        <div class="case-top"><span class="case-no">01</span><span class="case-tag">Mining · remote monitoring</span></div>
+        <h3 class="case-title" id="caseFleetT">Fleet Remote Monitoring</h3>
+        <p class="case-q"><span class="mono">question</span>Can sensor data warn a monitoring centre before a machine breaks down, and which breakdowns will it never see?</p>
+        <div class="case-big"><strong data-to="74" data-suf="%">74<em>%</em></strong><span>of 243 breakdowns were flagged in advance by a sensor drift rule, a median of 27 hours before the machine stopped.</span></div>
+        <ul class="case-finds">
+          <li><b>73%</b> of breakdown hours came from drivetrain and hydraulic faults.</li>
+          <li><b>68%</b> of alerts were followed by a breakdown within 5 days, so most calls to site are worth making.</li>
+          <li>Electrical and tyre faults give no sensor warning: they need pre-shift checks, not telemetry.</li>
+        </ul>
+        <ul class="stack"><li>SQL</li><li>Python</li><li>pandas</li><li>SQLite</li><li>pytest + CI</li></ul>
+        <div class="case-links">
+          <a class="btn primary" href="https://scarface96.github.io/fleet-remote-monitoring-analytics/" target="_blank" rel="noopener">Live dashboard <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/Scarface96/fleet-remote-monitoring-analytics" target="_blank" rel="noopener">Repository <span class="arr" aria-hidden="true">↗</span></a>
+          <button type="button" class="case-more" data-open="fleet">View screens</button>
+        </div>
+      </div>
+      <figure class="screen">
+        <div class="screen-bar"><span><i class="rec"></i>monitor · M011 · vibration</span><span>drift score, σ from its own normal</span></div>
+        <svg class="viz" viewBox="0 0 560 300" role="img" aria-label="Line chart: machine M011's vibration drift score climbs past the 3 sigma alert threshold 37 hours before a drivetrain breakdown."></svg>
+        <div class="viz-tip" hidden></div>
+        <figcaption><b>Fig. 3a</b> One real alert from the analysis. Move along the line to read each hour.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case flip reveal" id="case-port" data-case="port" aria-labelledby="casePortT">
+      <div class="case-copy">
+        <div class="case-top"><span class="case-no">02</span><span class="case-tag">Logistics · container terminal</span></div>
+        <h3 class="case-title" id="casePortT">Port Terminal Operations</h3>
+        <p class="case-q"><span class="mono">question</span>How busy are the berths, what does that cost ships in waiting time, and what fills the import yard?</p>
+        <div class="case-big"><strong data-to="6.3" data-dec="1" data-suf="×">6.3<em>×</em></strong><span>as long at anchor once berths pass 80% busy: 15.4 hours against 2.4 in quiet weeks, across 1,108 vessel calls.</span></div>
+        <ul class="case-finds">
+          <li><b>57%</b> of import boxes stayed beyond the 3 free storage days.</li>
+          <li>Rail boxes are <b>22%</b> of imports but use 34% of yard space.</li>
+          <li>Clearing rail as fast as trucks would cut days with the yard over 85% full from <b>7 to 1</b>.</li>
+        </ul>
+        <ul class="stack"><li>SQL</li><li>Python</li><li>Queueing analysis</li><li>Scenario modelling</li><li>pytest + CI</li></ul>
+        <div class="case-links">
+          <a class="btn primary" href="https://scarface96.github.io/port-terminal-operations-analytics/" target="_blank" rel="noopener">Live dashboard <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/Scarface96/port-terminal-operations-analytics" target="_blank" rel="noopener">Repository <span class="arr" aria-hidden="true">↗</span></a>
+          <button type="button" class="case-more" data-open="port">View screens</button>
+        </div>
+      </div>
+      <figure class="screen">
+        <div class="screen-bar"><span><i class="rec"></i>berth planner · 2025</span><span>hours from arrival to berth</span></div>
+        <svg class="viz" viewBox="0 0 560 300" role="img" aria-label="Bar chart: average wait from arrival to berth rises from 2.4 hours in weeks under 60% berth occupancy to 15.4 hours in weeks at 80% and over."></svg>
+        <div class="viz-tip" hidden></div>
+        <figcaption><b>Fig. 3b</b> Each hull is about two hours at anchor. Waiting time is not linear.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case reveal" id="case-loan" data-case="loan" aria-labelledby="caseLoanT">
+      <div class="case-copy">
+        <div class="case-top"><span class="case-no">03</span><span class="case-tag">Finance · credit risk</span></div>
+        <h3 class="case-title" id="caseLoanT">Loan Book Risk Analysis</h3>
+        <p class="case-q"><span class="mono">question</span>The lender lowered its minimum credit score from 600 to 560. Did that make the book riskier, and where does the risk sit?</p>
+        <div class="case-big"><strong data-to="16.1" data-dec="1" data-suf="%">16.1<em>%</em></strong><span>of loans in the new 560-599 score band fell more than 30 days behind within 6 months, against 6.1% for the book before the change.</span></div>
+        <ul class="case-finds">
+          <li>The new band was <b>15%</b> of new loans but 34% of early arrears and 35% of write-offs.</li>
+          <li>Without it, loans made after the change ran at <b>5.8%</b>: the band explains the whole rise.</li>
+          <li>The month-end PAR30 figure hid it. Only the vintage curves show the riskier loans.</li>
+        </ul>
+        <ul class="stack"><li>SQL window functions</li><li>Python</li><li>Vintage curves</li><li>Roll rates</li><li>pytest + CI</li></ul>
+        <div class="case-links">
+          <a class="btn primary" href="https://scarface96.github.io/loan-book-risk-analysis/" target="_blank" rel="noopener">Live dashboard <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/Scarface96/loan-book-risk-analysis" target="_blank" rel="noopener">Repository <span class="arr" aria-hidden="true">↗</span></a>
+          <button type="button" class="case-more" data-open="loan">View screens</button>
+        </div>
+      </div>
+      <figure class="screen">
+        <div class="screen-bar"><span><i class="rec"></i>credit committee · early arrears</span><span>30+ days late by month 6</span></div>
+        <div class="chan" role="group" aria-label="Channel">
+          <button type="button" data-ch="All channels" aria-pressed="true">All</button>
+          <button type="button" data-ch="Digital" aria-pressed="false">Digital</button>
+          <button type="button" data-ch="Branch" aria-pressed="false">Branch</button>
+          <button type="button" data-ch="Payroll deduction" aria-pressed="false">Payroll</button>
+        </div>
+        <svg class="viz" viewBox="0 0 560 300" role="img" aria-label="Bar chart: share of loans more than 30 days late within 6 months by credit score band, from 16.1% in the new 560-599 band down to 2.2% at 720 and above. Buttons switch between sales channels."></svg>
+        <div class="viz-tip" hidden></div>
+        <figcaption><b>Fig. 3c</b> Switch channel: the new band holds up through payroll deduction, and not online.</figcaption>
+      </figure>
+    </article>
+
+    <p class="ops-note mono reveal">All three use synthetic data generated with a fixed seed, so every figure can be reproduced from the repository. No real company is described.</p>
   </div>
 </section>
 
@@ -142,9 +249,12 @@
 
 <!-- CONTACT SHEET -->
 <div class="strip" aria-label="Project screenshots">
-  <div class="strip-label wrap"><span class="mono">fig. 2 · contact sheet</span><span class="mono">21 projects · hover to pause, click to open</span></div>
+  <div class="strip-label wrap"><span class="mono">fig. 2 · contact sheet</span><span class="mono">24 projects · hover to pause, click to open</span></div>
   <div class="strip-viewport">
     <div class="strip-track">
+      <button type="button" class="shot" data-open="fleet" style="--r:-0.7deg" aria-label="Open Fleet Remote Monitoring"><img src="media/fleet/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Fleet Remote Monitoring</span></button>
+      <button type="button" class="shot" data-open="port" style="--r:1deg" aria-label="Open Port Terminal Operations"><img src="media/port/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Port Terminal Operations</span></button>
+      <button type="button" class="shot" data-open="loan" style="--r:-1.1deg" aria-label="Open Loan Book Risk Analysis"><img src="media/loan/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Loan Book Risk Analysis</span></button>
       <button type="button" class="shot" data-open="kaidis" style="--r:-1.2deg" aria-label="Open KAIDIS Coffee Shop"><img src="media/kaidis/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">KAIDIS Coffee Shop</span></button>
       <button type="button" class="shot" data-open="toy" style="--r:0.8deg" aria-label="Open Toy Store KPI Report"><img src="media/toy/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Toy Store KPI Report</span></button>
       <button type="button" class="shot" data-open="burger" style="--r:-0.5deg" aria-label="Open Restaurant Burger House"><img src="media/burger/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Restaurant Burger House</span></button>
@@ -166,6 +276,9 @@
       <button type="button" class="shot" data-open="weatherweb" style="--r:-1.3deg" aria-label="Open Weather Web App"><img src="media/weatherweb/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Weather Web App</span></button>
       <button type="button" class="shot" data-open="adventure" style="--r:0.9deg" aria-label="Open Choose Your Adventure"><img src="media/adventure/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Choose Your Adventure</span></button>
       <button type="button" class="shot" data-open="rps" style="--r:-0.4deg" aria-label="Open Rock Paper Scissors"><img src="media/rps/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Rock Paper Scissors</span></button>
+      <button type="button" class="shot" data-open="fleet" style="--r:-0.7deg" tabindex="-1" aria-hidden="true"><img src="media/fleet/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Fleet Remote Monitoring</span></button>
+      <button type="button" class="shot" data-open="port" style="--r:1deg" tabindex="-1" aria-hidden="true"><img src="media/port/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Port Terminal Operations</span></button>
+      <button type="button" class="shot" data-open="loan" style="--r:-1.1deg" tabindex="-1" aria-hidden="true"><img src="media/loan/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Loan Book Risk Analysis</span></button>
       <button type="button" class="shot" data-open="kaidis" style="--r:-1.2deg" tabindex="-1" aria-hidden="true"><img src="media/kaidis/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">KAIDIS Coffee Shop</span></button>
       <button type="button" class="shot" data-open="toy" style="--r:0.8deg" tabindex="-1" aria-hidden="true"><img src="media/toy/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Toy Store KPI Report</span></button>
       <button type="button" class="shot" data-open="burger" style="--r:-0.5deg" tabindex="-1" aria-hidden="true"><img src="media/burger/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="shot-cap">Restaurant Burger House</span></button>
@@ -201,13 +314,49 @@
         <p class="sec-sub" style="margin-top:14px">Each card plays a short clip: a screen recording of the live project, or a reel built from its repository. Open any card for the full set.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter projects">
-        <button type="button" data-filter="all" aria-pressed="true">All <span class="n">10</span></button>
-        <button type="button" data-filter="data" aria-pressed="false">Data &amp; BI <span class="n">6</span></button>
+        <button type="button" data-filter="all" aria-pressed="true">All <span class="n">13</span></button>
+        <button type="button" data-filter="data" aria-pressed="false">Data &amp; BI <span class="n">9</span></button>
         <button type="button" data-filter="web" aria-pressed="false">Web <span class="n">4</span></button>
       </div>
     </div>
 
     <div class="cards" id="cards">
+      <article class="card" data-cat="data" data-slug="fleet">
+        <button type="button" class="media" data-open="fleet" aria-label="Open media for Fleet Remote Monitoring"><img src="media/fleet/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="m-badge"><i class="dot dash"></i>New · live dashboard</span><span class="m-open">View · 3 images<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 8.5 7.5M7 14H2V9M2 14l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
+        <div class="card-body">
+          <div class="card-meta"><span>Operations analytics</span><span>SQL · Python</span></div>
+          <h3>Fleet Remote Monitoring</h3>
+          <p>Hourly sensor data from 40 mining machines at four sites: where the fleet loses time, and a drift rule that warns the monitoring centre before a breakdown.</p>
+          <div class="card-kpi"><strong>74%</strong><span>of breakdowns flagged in advance, a median 27 hours early</span></div>
+          <ul class="stack"><li>SQL</li><li>Python</li><li>pandas</li><li>pytest</li></ul>
+          <div class="card-links"><a class="card-link stretch" href="https://github.com/Scarface96/fleet-remote-monitoring-analytics" target="_blank" rel="noopener">Repository <span class="arr">↗</span></a><a class="card-link live" href="https://scarface96.github.io/fleet-remote-monitoring-analytics/" target="_blank" rel="noopener">Live dashboard <span class="arr">↗</span></a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="data" data-slug="port">
+        <button type="button" class="media" data-open="port" aria-label="Open media for Port Terminal Operations"><img src="media/port/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="m-badge"><i class="dot dash"></i>New · live dashboard</span><span class="m-open">View · 3 images<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 8.5 7.5M7 14H2V9M2 14l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
+        <div class="card-body">
+          <div class="card-meta"><span>Logistics analytics</span><span>SQL · Python</span></div>
+          <h3>Port Terminal Operations</h3>
+          <p>A year at a four-berth container terminal: berth occupancy against waiting time, crane productivity, and what fills the import yard before the year-end peak.</p>
+          <div class="card-kpi"><strong>6.3×</strong><span>the wait at anchor once berths are 80% busy</span></div>
+          <ul class="stack"><li>SQL</li><li>Python</li><li>pandas</li><li>pytest</li></ul>
+          <div class="card-links"><a class="card-link stretch" href="https://github.com/Scarface96/port-terminal-operations-analytics" target="_blank" rel="noopener">Repository <span class="arr">↗</span></a><a class="card-link live" href="https://scarface96.github.io/port-terminal-operations-analytics/" target="_blank" rel="noopener">Live dashboard <span class="arr">↗</span></a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="data" data-slug="loan">
+        <button type="button" class="media" data-open="loan" aria-label="Open media for Loan Book Risk Analysis"><img src="media/loan/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="m-badge"><i class="dot dash"></i>New · live dashboard</span><span class="m-open">View · 3 images<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 8.5 7.5M7 14H2V9M2 14l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
+        <div class="card-body">
+          <div class="card-meta"><span>Credit risk</span><span>SQL · Python</span></div>
+          <h3>Loan Book Risk Analysis</h3>
+          <p>Vintage curves, roll rates and a before-and-after review of a lender lowering its minimum credit score, by channel and score band.</p>
+          <div class="card-kpi"><strong>16.1%</strong><span>early arrears in the new 560-599 score band, against 6.1% before the change</span></div>
+          <ul class="stack"><li>SQL</li><li>Python</li><li>pandas</li><li>pytest</li></ul>
+          <div class="card-links"><a class="card-link stretch" href="https://github.com/Scarface96/loan-book-risk-analysis" target="_blank" rel="noopener">Repository <span class="arr">↗</span></a><a class="card-link live" href="https://scarface96.github.io/loan-book-risk-analysis/" target="_blank" rel="noopener">Live dashboard <span class="arr">↗</span></a></div>
+        </div>
+      </article>
+
       <article class="card" data-cat="data" data-slug="churn">
         <button type="button" class="media" data-open="churn" data-video="media/churn/video.mp4" aria-label="Open media for Bank Customer Churn Classification"><img src="media/churn/cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"><span class="m-badge"><i class="dot"></i>Live recording</span><span class="m-open">Watch · 3 images<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 8.5 7.5M7 14H2V9M2 14l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="m-prog"></span></button>
         <div class="card-body">
@@ -375,7 +524,7 @@
       </div>
       <div class="reveal">
         <p class="bio">I'm a <strong>data-focused problem solver</strong> and front-end developer. I enjoy turning raw information into <strong>clear business insight</strong>, and building interfaces people can actually use.</p>
-        <p class="bio-2">My work runs from SQL and Python analysis, through Power BI and Tableau dashboards and scikit-learn models, to responsive web apps in React and Firebase. I'm strengthening my portfolio for Data Analyst, BI Analyst and Junior Data Engineering roles, and I take on freelance analytics, dashboard and web projects.</p>
+        <p class="bio-2">My work runs from SQL and Python analysis, through Power BI and Tableau dashboards and scikit-learn models, to responsive web apps in React and Firebase. Lately I've been building tested, end-to-end case studies of the problems operations and finance teams face: mining fleet downtime, port congestion and credit risk. I'm strengthening my portfolio for Data Analyst, BI Analyst and Junior Data Engineering roles, and I take on freelance analytics, dashboard and web projects.</p>
         <div class="caps">
           <div class="cap">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6M4.5 11.5v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/></svg>Analyse</h3>
@@ -421,7 +570,7 @@
           <li><span>workflow_key</span><span class="t">FK</span></li>
           <li><span>web_key</span><span class="t">FK</span></li>
           <li><span>platform_key</span><span class="t">FK</span></li>
-          <li class="measure"><span>public_repos</span><span class="t" style="color:inherit">29</span></li>
+          <li class="measure"><span>public_repos</span><span class="t" style="color:inherit">34</span></li>
         </ul>
       </div>
       <div class="tbl" data-id="a" style="grid-area:a">
@@ -429,16 +578,16 @@
         <ul><li><span>Python</span><span class="t">lang</span></li><li><span>pandas</span><span class="t">lib</span></li><li><span>SQL</span><span class="t">lang</span></li><li><span>PostgreSQL</span><span class="t">db</span></li><li><span>MySQL</span><span class="t">db</span></li><li><span>Excel</span><span class="t">tool</span></li></ul>
       </div>
       <div class="tbl" data-id="b" style="grid-area:b">
-        <div class="tbl-h"><span>dim_bi</span><span class="k">5 rows</span></div>
-        <ul><li><span>Power BI</span><span class="t">tool</span></li><li><span>DAX</span><span class="t">lang</span></li><li><span>Tableau</span><span class="t">tool</span></li><li><span>Star-schema modelling</span><span class="t">method</span></li><li><span>PivotTables</span><span class="t">tool</span></li></ul>
+        <div class="tbl-h"><span>dim_bi</span><span class="k">6 rows</span></div>
+        <ul><li><span>Power BI</span><span class="t">tool</span></li><li><span>DAX</span><span class="t">lang</span></li><li><span>Tableau</span><span class="t">tool</span></li><li><span>Star-schema modelling</span><span class="t">method</span></li><li><span>PivotTables</span><span class="t">tool</span></li><li><span>Vintage &amp; roll-rate analysis</span><span class="t">method</span></li></ul>
       </div>
       <div class="tbl" data-id="c" style="grid-area:c">
-        <div class="tbl-h"><span>dim_ml</span><span class="k">4 rows</span></div>
-        <ul><li><span>scikit-learn</span><span class="t">lib</span></li><li><span>Logistic Regression</span><span class="t">model</span></li><li><span>Random Forest</span><span class="t">model</span></li><li><span>ROC &amp; threshold tuning</span><span class="t">method</span></li></ul>
+        <div class="tbl-h"><span>dim_ml</span><span class="k">5 rows</span></div>
+        <ul><li><span>scikit-learn</span><span class="t">lib</span></li><li><span>Logistic Regression</span><span class="t">model</span></li><li><span>Random Forest</span><span class="t">model</span></li><li><span>ROC &amp; threshold tuning</span><span class="t">method</span></li><li><span>Early-warning drift rules</span><span class="t">method</span></li></ul>
       </div>
       <div class="tbl" data-id="d" style="grid-area:d">
-        <div class="tbl-h"><span>dim_workflow</span><span class="k">4 rows</span></div>
-        <ul><li><span>Data cleaning</span><span class="t">step</span></li><li><span>Exploratory analysis</span><span class="t">step</span></li><li><span>ETL-style workflows</span><span class="t">step</span></li><li><span>Reporting automation</span><span class="t">step</span></li></ul>
+        <div class="tbl-h"><span>dim_workflow</span><span class="k">5 rows</span></div>
+        <ul><li><span>Data cleaning</span><span class="t">step</span></li><li><span>Exploratory analysis</span><span class="t">step</span></li><li><span>ETL-style workflows</span><span class="t">step</span></li><li><span>Reporting automation</span><span class="t">step</span></li><li><span>pytest &amp; GitHub Actions CI</span><span class="t">step</span></li></ul>
       </div>
       <div class="tbl" data-id="e" style="grid-area:e">
         <div class="tbl-h"><span>dim_web</span><span class="k">5 rows</span></div>
@@ -510,6 +659,7 @@
 <script src="js/projects.js"></script>
 <script src="js/script.js"></script>
 <script src="js/reel.js"></script>
+<script src="js/ops.js"></script>
 
 </body>
 </html>
