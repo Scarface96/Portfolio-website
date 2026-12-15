@@ -88,11 +88,6 @@
     });
   }
 
-  /* ---------- Avatar fallback ---------- */
-  const av = $('#avatar');
-  const hideAv = () => av && av.remove();
-  if (av){ av.addEventListener('error', hideAv); if (av.complete && av.naturalWidth === 0) hideAv(); }
-
   /* ---------- Hero scatter (Fig. 1) ---------- */
   const frame = $('#figFrame'), cv = $('#scatter'), ctx = cv.getContext('2d'), ro = $('#readout');
   let W = 0, H = 0, dpr = 1, pts = [], fit = {a:0,b:0,r:0}, t0 = performance.now(), mouse = null, running = true, colors = {};
