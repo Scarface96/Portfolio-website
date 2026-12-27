@@ -226,3 +226,4 @@
   .nav-links a{padding:13px 4px;font-size:1.05rem;border-bottom:1px solid var(--rule);border-radius:0}
   .nav-links a::after{display:none}
 }
+.hero-new{display:flex;width:fit-content;margin:10px 0 0}
