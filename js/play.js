@@ -228,7 +228,15 @@ const start = {
 
 /* ---------- Sebenza CV: before and after ---------- */
 const cv = $('#cv'), cut = $('#cvCut');
-cut.addEventListener('input', () => { cv.style.setProperty('--cut', cut.value + '%'); cut.setAttribute('aria-valuetext', cut.value + '% before'); });
+const setCut = v => { cv.style.setProperty('--cut', v + '%'); cut.setAttribute('aria-valuetext', Math.round(v) + '% before'); };
+let sweep = 0;
+cut.addEventListener('input', () => { cancelAnimationFrame(sweep); setCut(+cut.value); });
+/* The first look tells the story by itself: the old page wipes away to the new one. */
+onShow.sebenza = () => {
+  if (still.matches || sweep) return; let t0 = 0; setCut(100);
+  const step = now => { t0 ||= now + 900; const p = Math.min(1, Math.max(0, (now - t0) / 1700)), v = 100 - 95 * (p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2); setCut(v); cut.value = v; if (p < 1) sweep = requestAnimationFrame(step); };
+  sweep = requestAnimationFrame(step);
+};
 
 /* ---------- Player window ---------- */
 const player = $('#player'), frame = $('#playerFrame');
