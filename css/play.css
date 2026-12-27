@@ -194,10 +194,11 @@
 
 /* ---------- Skills you can press ---------- */
 .tbl li button{display:flex;justify-content:space-between;gap:10px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.tbl li button span:first-child{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px;transition:text-decoration-color .2s}
+.tbl li button span:first-child{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 38%,transparent);text-underline-offset:4px;transition:text-decoration-color .2s}
 .tbl li button:hover span:first-child,.tbl li button[aria-pressed="true"] span:first-child{text-decoration-color:var(--amber);text-decoration-thickness:2px}
 .tbl li button[aria-pressed="true"]{font-weight:700}
-.skill-out{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px;min-height:46px;position:sticky;bottom:12px;z-index:3;padding:10px 14px;border:1px solid var(--rule);border-radius:14px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px)}
+.skill-out{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px;min-height:46px}
+.skill-out.on{position:sticky;bottom:12px;z-index:3;padding:10px 14px;border:1px solid var(--rule);border-radius:14px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px)}
 .skill-out p{font-weight:600;margin-right:6px}
 .skill-out button{min-height:40px;padding:6px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--ink);font:500 .9rem var(--f-body);cursor:pointer}
 .skill-out button:hover{border-color:var(--amber)}
@@ -227,3 +228,6 @@
   .nav-links a::after{display:none}
 }
 .hero-new{display:flex;width:fit-content;margin:10px 0 0}
+.hero-fig figcaption b{flex:none;white-space:nowrap}
+.card-link{white-space:nowrap}
+@media (pointer:coarse){.query-run .mono{display:none}}

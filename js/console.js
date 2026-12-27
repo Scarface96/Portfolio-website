@@ -150,7 +150,7 @@ if (typeof document !== 'undefined' && document.getElementById('query')) (() => 
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.append(...li.childNodes); li.append(b);
     b.addEventListener('click', () => {
       $$('.tbl li button', schema).forEach(x => x.setAttribute('aria-pressed', x === b));
-      res.innerHTML = `<p>${esc(name)} in ${hits.length} project${hits.length === 1 ? '' : 's'}:</p>` + hits.map((p, i) => `<button type="button" data-slug="${p.slug}" style="--i:${i}">${esc(p.title)}</button>`).join('');
+      res.classList.add('on'); res.innerHTML = `<p>${esc(name)} in ${hits.length} project${hits.length === 1 ? '' : 's'}:</p>` + hits.map((p, i) => `<button type="button" data-slug="${p.slug}" style="--i:${i}">${esc(p.title)}</button>`).join('');
     });
   });
   res.addEventListener('click', e => { const b = e.target.closest('button[data-slug]'); if (b && window.TMView) window.TMView(b.dataset.slug); });
