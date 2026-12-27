@@ -178,7 +178,7 @@
 .query-run .btn{padding:11px 24px;font-family:inherit;cursor:pointer}
 .query-run .mono,.query-tables{color:var(--ink-soft)}
 .query-tables{line-height:1.9;overflow-wrap:anywhere}
-.query-out{background:#07110F;color:#E4ECE7;padding:clamp(16px,2.4vw,26px);max-height:470px;overflow:auto;min-width:0}
+.query-out{background:#07110F;color:#E4ECE7;padding:clamp(16px,2.4vw,26px);height:0;min-height:100%;overflow:auto;min-width:0}
 .query-out table{width:100%;border-collapse:collapse;font-size:.92rem}
 .query-out th{position:sticky;top:0;text-align:left;font:500 .72rem var(--f-mono);color:#8FA39D;padding:0 14px 10px 0;background:#07110F;box-shadow:0 1px 0 rgba(228,236,231,.2)}
 .query-out td{padding:9px 14px 9px 0;border-bottom:1px solid rgba(228,236,231,.1);vertical-align:top;line-height:1.4}
@@ -190,14 +190,14 @@
 .query-out .err{color:#FFB4A6;font-size:1rem;line-height:1.5}
 @media (prefers-reduced-motion:no-preference){.query-out tbody tr{animation:rowIn .45s var(--ease) both;animation-delay:calc(var(--i) * 28ms)}.query-out .bar{animation:grow .8s var(--ease) both}}
 @keyframes rowIn{from{opacity:0;transform:translateX(14px)}}
-@media (max-width:900px){.query{grid-template-columns:minmax(0,1fr)}.query-out{max-height:420px}}
+@media (max-width:900px){.query{grid-template-columns:minmax(0,1fr)}.query-out{height:auto;min-height:0;max-height:420px}}
 
 /* ---------- Skills you can press ---------- */
 .tbl li button{display:flex;justify-content:space-between;gap:10px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .tbl li button span:first-child{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px;transition:text-decoration-color .2s}
 .tbl li button:hover span:first-child,.tbl li button[aria-pressed="true"] span:first-child{text-decoration-color:var(--amber);text-decoration-thickness:2px}
 .tbl li button[aria-pressed="true"]{font-weight:700}
-.skill-out{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px;min-height:46px}
+.skill-out{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px;min-height:46px;position:sticky;bottom:12px;z-index:3;padding:10px 14px;border:1px solid var(--rule);border-radius:14px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px)}
 .skill-out p{font-weight:600;margin-right:6px}
 .skill-out button{min-height:40px;padding:6px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--ink);font:500 .9rem var(--f-body);cursor:pointer}
 .skill-out button:hover{border-color:var(--amber)}
@@ -206,8 +206,8 @@
 /* ---------- Contact: the city keeps Johannesburg time ---------- */
 .night{margin:clamp(32px,5vw,56px) calc(-1 * clamp(32px,6vw,72px)) calc(-1 * clamp(32px,6vw,72px))}
 .night canvas{display:block;width:100%;height:clamp(180px,24vw,300px)}
-.night figcaption{padding:0 clamp(32px,6vw,72px) 16px;font-size:.95rem;color:color-mix(in srgb,var(--paper) 80%,transparent)}
-.night b{color:var(--amber);font-variant-numeric:tabular-nums}
+.night figcaption{padding:14px clamp(32px,6vw,72px) 16px;font-size:.95rem;color:color-mix(in srgb,var(--paper) 80%,transparent)}
+.night b{font-variant-numeric:tabular-nums}
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion:no-preference){
