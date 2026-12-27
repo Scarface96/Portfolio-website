@@ -36,8 +36,8 @@ row.addEventListener('keydown', e => {
   const to = {ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1}[e.key];
   if (to !== undefined){ e.preventDefault(); pick(tabs[to].dataset.world, true); }
 });
-/* Addresses such as #world-rondo open that project. */
-function fromHash(){ const m = /^#world-(\w+)$/.exec(location.hash); if (m && $('#tab-' + m[1])){ pick(m[1]); section.scrollIntoView(); } }
+/* Addresses such as #play-rondo open that project. */
+function fromHash(){ const m = /^#play-(\w+)$/.exec(location.hash); if (m && $('#tab-' + m[1])){ pick(m[1]); section.scrollIntoView(); } }
 addEventListener('hashchange', fromHash);
 
 new IntersectionObserver(es => { if (es.at(-1).isIntersecting){ near = true; wake(world); } }, {rootMargin: '600px 0px'}).observe(section);

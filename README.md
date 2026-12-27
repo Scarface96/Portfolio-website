@@ -38,9 +38,9 @@ The newest builds run right on the page, on each project's own code:
 | Project | Try it | Links |
 |---|---|---|
 | **Deep SQL Analysis** | Ask a data file questions in plain words and see the SQL behind each answer | [App](https://scarface96.github.io/deep-sql-analysis/) · [Repo](https://github.com/Scarface96/deep-sql-analysis) |
-| **Fifty Hertz** | Keep a city's power grid at 50 hertz for one day | [Play](https://scarface96.github.io/Portfolio-website/#world-hertz) · [Repo](https://github.com/Scarface96/fifty-hertz) |
-| **Rondo Machine** | Make a beat on a drum machine built from rings | [Play](https://scarface96.github.io/Portfolio-website/#world-rondo) · [Repo](https://github.com/Scarface96/rondo-machine) |
-| **Isle Survey** | Type your name and get an island, drawn as a hiking map | [Play](https://scarface96.github.io/Portfolio-website/#world-isle) · [Repo](https://github.com/Scarface96/isle-survey) |
+| **Fifty Hertz** | Keep a city's power grid at 50 hertz for one day | [Play](https://scarface96.github.io/Portfolio-website/#play-hertz) · [Repo](https://github.com/Scarface96/fifty-hertz) |
+| **Rondo Machine** | Make a beat on a drum machine built from rings | [Play](https://scarface96.github.io/Portfolio-website/#play-rondo) · [Repo](https://github.com/Scarface96/rondo-machine) |
+| **Isle Survey** | Type your name and get an island, drawn as a hiking map | [Play](https://scarface96.github.io/Portfolio-website/#play-isle) · [Repo](https://github.com/Scarface96/isle-survey) |
 | **Sebenza CV** | A live CV and job-application service for South African job seekers | [Site](https://sebenzacv.floot.app) · [Repo](https://github.com/Scarface96/sebenza-cv) |
 
 Also on the page: a small SQL console that answers questions about the projects, and a chart that dares you to beat its regression line.
