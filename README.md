@@ -27,7 +27,29 @@ The portfolio is designed to highlight a blend of **data analysis, frontend deve
 
 ---
 
-## 🆕 New Case Files
+### 🔗 [See it live: scarface96.github.io/Portfolio-website](https://scarface96.github.io/Portfolio-website/)
+
+---
+
+## 🎮 Play With the Work
+
+The newest builds run right on the page, on each project's own code:
+
+| Project | Try it | Links |
+|---|---|---|
+| **Deep SQL Analysis** | Ask a data file questions in plain words and see the SQL behind each answer | [App](https://scarface96.github.io/deep-sql-analysis/) · [Repo](https://github.com/Scarface96/deep-sql-analysis) |
+| **Fifty Hertz** | Keep a city's power grid at 50 hertz for one day | [Play](https://scarface96.github.io/Portfolio-website/#world-hertz) · [Repo](https://github.com/Scarface96/fifty-hertz) |
+| **Rondo Machine** | Make a beat on a drum machine built from rings | [Play](https://scarface96.github.io/Portfolio-website/#world-rondo) · [Repo](https://github.com/Scarface96/rondo-machine) |
+| **Isle Survey** | Type your name and get an island, drawn as a hiking map | [Play](https://scarface96.github.io/Portfolio-website/#world-isle) · [Repo](https://github.com/Scarface96/isle-survey) |
+| **Sebenza CV** | A live CV and job-application service for South African job seekers | [Site](https://sebenzacv.floot.app) · [Repo](https://github.com/Scarface96/sebenza-cv) |
+
+Also on the page: a small SQL console that answers questions about the projects, and a chart that dares you to beat its regression line.
+
+`play/` holds copies of the three TypeScript projects. After changing one of them, refresh the copy with `sh tools/sync_play.sh ..`.
+
+---
+
+## 📁 Case Files
 
 Three end-to-end analytics studies, each with SQL, Python, tests, CI and a live dashboard (synthetic data, fixed seed):
 
@@ -106,12 +128,12 @@ I believe a strong portfolio should do more than display code. It should show:
 
 This repository will evolve as the portfolio grows.
 
-- [ ] Publish the full portfolio source code
-- [ ] Add project case studies
-- [ ] Add live project/demo links
-- [ ] Add screenshots and project previews
+- [x] Publish the full portfolio source code
+- [x] Add project case studies
+- [x] Add live project/demo links
+- [x] Add screenshots and project previews
 - [ ] Add performance and accessibility improvements
-- [ ] Add deployment workflow
+- [x] Add deployment workflow
 - [ ] Add more data, automation and AI projects
 
 ---

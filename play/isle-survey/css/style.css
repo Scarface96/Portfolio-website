@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  --sea: #bfe3ee;
+  --deep: #9accdf;
+  --land: #fbfbf2;
+  --ink: #13242e;
+  --brown: #a8551b;
+  --route: #d6127e;
+  --tint: #e6eee6;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--deep); color: var(--ink); font: 16px/1.5 Overpass, "Segoe UI", sans-serif; overflow-x: clip; }
+h1, h2, p, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; min-height: 100vh; }
+.sheet { display: grid; place-items: center; }
+#frame { position: relative; width: 100%; max-width: calc(100vh * 4 / 3); aspect-ratio: 4 / 3; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+.pin { position: absolute; width: 44px; height: 48px; margin: -46px 0 0 -22px; padding: 0; background: none; cursor: grab; touch-action: none; }
+.pin:active { cursor: grabbing; }
+.pin svg { display: block; width: 36px; height: 46px; margin: 0 auto; overflow: visible; }
+.pin path { fill: var(--route); stroke: #fff; stroke-width: 2; }
+.pin text { fill: #fff; font: 800 14px Overpass, sans-serif; text-anchor: middle; }
+.pin:focus-visible { outline: none; }
+.pin:focus-visible path { stroke: var(--ink); stroke-width: 3; }
+#readout { position: absolute; top: 12px; left: 12px; padding: 4px 10px; background: var(--ink); color: var(--land); font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
+#readout:empty { display: none; }
+
+.margin { padding: 22px 24px; background: var(--land); border-left: 2px solid var(--ink); }
+.brand { font-weight: 700; color: var(--brown); }
+h1 { font: 800 clamp(38px, 4vw, 50px)/1.05 Overpass, sans-serif; margin: 2px 0 6px; overflow-wrap: anywhere; }
+h2 { font: 800 22px/1.2 Overpass, sans-serif; margin: 20px 0 8px; padding-top: 14px; border-top: 2px solid var(--ink); }
+form { margin-top: 14px; }
+form > label { font-weight: 700; }
+.row { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+#seed, select { flex: 1; width: 100%; height: 44px; padding: 2px 12px 0; border: 2px solid var(--ink); border-radius: 0; background: #fff; }
+.row button, #swap { height: 44px; padding: 2px 16px 0; background: var(--ink); color: var(--land); font-weight: 700; white-space: nowrap; }
+.row button:hover, #swap:hover { background: #2b4655; }
+.pick { display: flex; flex: 1; }
+.pick legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pick label { position: relative; flex: 1; text-align: center; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick span { display: block; padding: 2px 6px 0; background: var(--tint); font-weight: 600; line-height: 42px; }
+.pick input:checked + span { background: var(--brown); color: #fff; }
+.pick input:focus-visible + span { outline: 3px solid var(--route); outline-offset: 2px; }
+.ends { display: grid; grid-template-columns: auto minmax(0, 1fr) 48px; gap: 6px 10px; align-items: center; margin-bottom: 8px; }
+.ends label { font-weight: 700; }
+#swap { grid-area: 1 / 3 / 3 / 4; height: 100%; padding: 0; font-size: 22px; }
+#time { margin-top: 12px; font: 800 40px/1.1 Overpass, sans-serif; color: var(--route); }
+#facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 4px 12px; }
+#facts dt { font-size: 14px; line-height: 1.3; }
+#facts dd { font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+#profile { display: block; width: 100%; height: 130px; margin-top: 8px; touch-action: pan-y; cursor: ew-resize; }
+#profile polygon { fill: #ecd0ac; }
+#profile polyline { fill: none; stroke: var(--brown); stroke-width: 2; stroke-linejoin: round; }
+#profile line { stroke: var(--ink); }
+#profile text { fill: var(--ink); font: 600 13px Overpass, sans-serif; }
+#profile .at { stroke: var(--route); }
+#profile circle { fill: var(--route); stroke: #fff; stroke-width: 2; }
+.fine { margin-top: 10px; font-size: 14px; line-height: 1.45; }
+
+@media (max-width: 960px) {
+  main { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .margin { border-left: 0; border-top: 2px solid var(--ink); }
+  #frame { max-width: none; }
+}
+@media (max-width: 560px) {
+  .margin { padding: 16px; }
+  #facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

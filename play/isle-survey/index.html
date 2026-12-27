@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Isle Survey</title>
+<meta name="description" content="Type any words and get an imaginary island as a hiking map, then find the best walk across it.">
+<link rel="canonical" href="https://scarface96.github.io/isle-survey/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#bfe3ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23bfe3ee'/%3E%3Cpath d='M5 18c2-9 9-12 15-9s9 9 5 14-18 5-20-5Z' fill='%23fbfbf2' stroke='%2313242e' stroke-width='1.6'/%3E%3Cpath d='M11 18c1-4 5-5 8-3s3 5 0 6-9 1-8-3Z' fill='none' stroke='%23a8551b' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <section class="sheet" aria-label="Map">
+    <div id="frame">
+      <canvas id="map" role="img" aria-label="Contour map of the island with the walking route in magenta"></canvas>
+      <button type="button" class="pin" id="pin-from"><svg viewBox="-14 -34 28 36" aria-hidden="true"><path d="M0 0C-3-9-12-13-12-21A12 12 0 0 1 12-21C12-13 3-9 0 0Z"/><text y="-16.5">A</text></svg></button>
+      <button type="button" class="pin" id="pin-to"><svg viewBox="-14 -34 28 36" aria-hidden="true"><path d="M0 0C-3-9-12-13-12-21A12 12 0 0 1 12-21C12-13 3-9 0 0Z"/><text y="-16.5">B</text></svg></button>
+      <output id="readout"></output>
+    </div>
+  </section>
+  <section class="margin" aria-label="Survey notes">
+    <p class="brand">Isle Survey</p>
+    <h1 id="name">Island</h1>
+    <p id="about"></p>
+    <form id="maker">
+      <label for="seed">Grow an island from any words</label>
+      <div class="row"><input id="seed" name="seed" maxlength="60" autocomplete="off" spellcheck="false"><button type="submit" id="draw" class="main">Draw</button></div>
+      <div class="row"><fieldset id="reliefs" class="pick"><legend>Relief</legend></fieldset><button type="button" id="surprise">Surprise me</button></div>
+    </form>
+    <h2>Walk across it</h2>
+    <div class="ends">
+      <label for="from">From</label><select id="from"></select>
+      <label for="to">To</label><select id="to"></select>
+      <button type="button" id="swap" aria-label="Swap start and end">⇅</button>
+    </div>
+    <fieldset id="ways" class="pick"><legend>Way</legend>
+      <label><input type="radio" name="way" id="way-quick" value="quick" checked><span>Quickest</span></label>
+      <label><input type="radio" name="way" id="way-gentle" value="gentle"><span>Gentlest</span></label>
+      <label><input type="radio" name="way" id="way-short" value="short"><span>Shortest</span></label>
+    </fieldset>
+    <p id="time" aria-live="polite"></p>
+    <dl id="facts"></dl>
+    <p id="hint"></p>
+    <svg id="profile" role="img" aria-label="Height along the route"></svg>
+    <p class="fine">Drag the pins, or tap the map to move B and then A. Walking times use Tobler’s hiking function, with 6 minutes added for each river. The island doesn’t exist.</p>
+  </section>
+</main>
+<noscript>Isle Survey needs JavaScript.</noscript>
+<script>
+// A dropped connection can lose one of the script files. Try once more, then say so.
+function lost() {
+  let again = true;
+  try { again = !sessionStorage.getItem('retried'); sessionStorage.setItem('retried', '1'); } catch { again = false; }
+  if (again) return location.reload();
+  const note = document.createElement('p');
+  note.textContent = 'Part of this page didn’t load. Check your connection and reload.';
+  note.style.cssText = 'position:fixed;inset:0 0 auto;z-index:9;margin:0;padding:14px;background:#fff;color:#111;text-align:center';
+  document.body.append(note);
+}
+function loaded() { try { sessionStorage.removeItem('retried'); } catch { /* nothing to clear */ } }
+</script>
+<script type="module" src="js/main.js" onerror="lost()" onload="loaded()"></script>
+</body>
+</html>

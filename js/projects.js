@@ -3,6 +3,157 @@
    with data-open="<slug>". */
 const PROJECTS = [
   {
+    "slug": "deepsql",
+    "title": "Deep SQL Analysis",
+    "kick": "Data tool · SQL, JavaScript",
+    "stack": [
+      "SQL",
+      "DuckDB-Wasm",
+      "JavaScript"
+    ],
+    "desc": "A data analysis app that runs a real SQL database in the browser. It loads CSV, Excel, JSON and Parquet files, answers 15 ready-made questions with the SQL shown, and has its own SQL editor and data check. Files stay on your device. It starts with made-up shop and household data.",
+    "repo": "https://github.com/Scarface96/deep-sql-analysis",
+    "live": "https://scarface96.github.io/deep-sql-analysis/",
+    "liveLabel": "Live app",
+    "cover": "media/deepsql/cover.webp",
+    "gallery": [
+      {
+        "src": "media/deepsql/01.webp",
+        "w": 1200,
+        "h": 750,
+        "cap": "What changed, and what drove it"
+      },
+      {
+        "src": "media/deepsql/02.webp",
+        "w": 1200,
+        "h": 750,
+        "cap": "A forecast, with the method that tested best"
+      },
+      {
+        "src": "media/deepsql/03.webp",
+        "w": 1200,
+        "h": 750,
+        "cap": "The SQL editor, joining two tables"
+      }
+    ],
+    "kind": "data"
+  },
+  {
+    "slug": "hertz",
+    "title": "Fifty Hertz",
+    "kick": "Browser game · TypeScript",
+    "stack": [
+      "TypeScript",
+      "Canvas",
+      "Simulation"
+    ],
+    "desc": "Keep a city's power grid at 50 hertz from 5:00 to midnight. Coal is cheap but slow, hydro and the battery run out, and gas is quick and expensive. Every plant, price and demand figure is made up, and the physics is simplified.",
+    "repo": "https://github.com/Scarface96/fifty-hertz",
+    "live": "play/fifty-hertz/index.html",
+    "liveLabel": "Play it",
+    "cover": "media/hertz/cover.webp",
+    "gallery": [
+      {
+        "src": "media/hertz/01.webp",
+        "w": 1200,
+        "h": 750,
+        "cap": "The control desk, with two districts switched off"
+      },
+      {
+        "src": "media/hertz/02.webp",
+        "w": 1200,
+        "h": 375,
+        "cap": "The city at midday"
+      }
+    ],
+    "kind": "game"
+  },
+  {
+    "slug": "rondo",
+    "title": "Rondo Machine",
+    "kick": "Music tool · TypeScript",
+    "stack": [
+      "TypeScript",
+      "Web Audio",
+      "SVG"
+    ],
+    "desc": "A drum machine made of rings. Every ring has its own number of steps, and they all share one turn. All five instruments are made with the Web Audio API, and any pattern can be copied as a short code.",
+    "repo": "https://github.com/Scarface96/rondo-machine",
+    "live": "play/rondo-machine/index.html",
+    "liveLabel": "Play it",
+    "cover": "media/rondo/cover.webp",
+    "gallery": [
+      {
+        "src": "media/rondo/01.webp",
+        "w": 1200,
+        "h": 750,
+        "cap": "The wheel and its five instruments"
+      },
+      {
+        "src": "media/rondo/02.webp",
+        "w": 700,
+        "h": 721,
+        "cap": "Five rings joined into shapes"
+      }
+    ],
+    "kind": "web"
+  },
+  {
+    "slug": "isle",
+    "title": "Isle Survey",
+    "kick": "Map maker · TypeScript",
+    "stack": [
+      "TypeScript",
+      "A* path finding",
+      "Canvas"
+    ],
+    "desc": "Type any words and get an imaginary island, drawn as a hiking map. Rivers follow the land to the sea, contours use marching squares, and walks are found with A* and timed with Tobler's hiking function. The islands and their names are made up.",
+    "repo": "https://github.com/Scarface96/isle-survey",
+    "live": "play/isle-survey/index.html",
+    "liveLabel": "Try it",
+    "cover": "media/isle/cover.webp",
+    "gallery": [
+      {
+        "src": "media/isle/01.webp",
+        "w": 1200,
+        "h": 750,
+        "cap": "An island and the quickest walk across it"
+      },
+      {
+        "src": "media/isle/02.webp",
+        "w": 960,
+        "h": 720,
+        "cap": "Peaks, lakes, rivers and villages"
+      }
+    ],
+    "kind": "web"
+  },
+  {
+    "slug": "sebenza",
+    "title": "Sebenza CV",
+    "kick": "Web platform · React, TypeScript",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Postgres",
+      "AI workflow"
+    ],
+    "desc": "A live CV and job-application service for South African job seekers, with online and WhatsApp ordering and order tracking. An AI-assisted workflow produces a first draft that a person checks line by line.",
+    "repo": "https://github.com/Scarface96/sebenza-cv",
+    "live": "https://sebenzacv.floot.app",
+    "liveLabel": "Live site",
+    "cover": "media/sebenza/cover.webp",
+    "gallery": [
+      {
+        "src": "media/sebenza/cover.webp",
+        "w": 1200,
+        "h": 720,
+        "cap": "The live home page"
+      }
+    ],
+    "kind": "web"
+  },
+  {
     "slug": "fleet",
     "title": "Fleet Remote Monitoring",
     "kick": "Operations analytics · SQL, Python",
@@ -39,7 +190,8 @@ const PROJECTS = [
     ],
     "video": "media/fleet/video.mp4",
     "vkind": "recording",
-    "liveLabel": "Live dashboard"
+    "liveLabel": "Live dashboard",
+    "kind": "data"
   },
   {
     "slug": "port",
@@ -78,7 +230,8 @@ const PROJECTS = [
     ],
     "video": "media/port/video.mp4",
     "vkind": "recording",
-    "liveLabel": "Live dashboard"
+    "liveLabel": "Live dashboard",
+    "kind": "data"
   },
   {
     "slug": "loan",
@@ -117,7 +270,8 @@ const PROJECTS = [
     ],
     "video": "media/loan/video.mp4",
     "vkind": "recording",
-    "liveLabel": "Live dashboard"
+    "liveLabel": "Live dashboard",
+    "kind": "data"
   },
   {
     "slug": "churn",
@@ -156,7 +310,8 @@ const PROJECTS = [
     "vkind": "recording",
     "live": "https://scarface96.github.io/Bank-Customer-Churn-Classification/",
     "bi": "https://github.com/Scarface96/Bank-Customer-Churn-Classification/blob/main/bi/README.md",
-    "biLabel": "Tableau & Power BI kit"
+    "biLabel": "Tableau & Power BI kit",
+    "kind": "data"
   },
   {
     "slug": "toy",
@@ -195,7 +350,8 @@ const PROJECTS = [
     "vkind": "recording",
     "live": "https://scarface96.github.io/Toy-Store-KPI-Report/",
     "bi": "https://github.com/Scarface96/Toy-Store-KPI-Report/blob/main/bi/README.md",
-    "biLabel": "Tableau kit"
+    "biLabel": "Tableau kit",
+    "kind": "data"
   },
   {
     "slug": "b2b",
@@ -234,7 +390,8 @@ const PROJECTS = [
     "vkind": "recording",
     "live": "https://scarface96.github.io/B2B-Sales-Pipeline-CRM-Dashboard-for-TechSolutions-Inc./",
     "bi": "https://github.com/Scarface96/B2B-Sales-Pipeline-CRM-Dashboard-for-TechSolutions-Inc./blob/main/bi/README.md",
-    "biLabel": "Tableau & Power BI kit"
+    "biLabel": "Tableau & Power BI kit",
+    "kind": "data"
   },
   {
     "slug": "co2",
@@ -273,7 +430,8 @@ const PROJECTS = [
     "vkind": "recording",
     "live": "https://scarface96.github.io/Global-CO2-Emissions-Dashboard/",
     "bi": "https://github.com/Scarface96/Global-CO2-Emissions-Dashboard/blob/main/bi/README.md",
-    "biLabel": "Power BI kit"
+    "biLabel": "Power BI kit",
+    "kind": "data"
   },
   {
     "slug": "hr",
@@ -312,7 +470,8 @@ const PROJECTS = [
     "vkind": "recording",
     "live": "https://scarface96.github.io/HR-Analysis-Dashboard/",
     "bi": "https://github.com/Scarface96/HR-Analysis-Dashboard/blob/main/bi/README.md",
-    "biLabel": "Power BI kit"
+    "biLabel": "Power BI kit",
+    "kind": "data"
   },
   {
     "slug": "retail",
@@ -351,7 +510,8 @@ const PROJECTS = [
     "vkind": "recording",
     "live": "https://scarface96.github.io/sql_retail_sales_p1/",
     "bi": "https://github.com/Scarface96/sql_retail_sales_p1/blob/main/bi/README.md",
-    "biLabel": "Tableau & Power BI kit"
+    "biLabel": "Tableau & Power BI kit",
+    "kind": "data"
   },
   {
     "slug": "netflix",
@@ -394,7 +554,8 @@ const PROJECTS = [
     ],
     "video": "media/netflix/video.mp4",
     "vkind": "recording",
-    "live": "https://scarface96.github.io/netflix-clone/"
+    "live": "https://scarface96.github.io/netflix-clone/",
+    "kind": "web"
   },
   {
     "slug": "kaidis",
@@ -442,7 +603,8 @@ const PROJECTS = [
     ],
     "video": "media/kaidis/video.mp4",
     "vkind": "reel",
-    "live": "https://scarface96.github.io/KAIDIS--Coffee-Shop/"
+    "live": "https://scarface96.github.io/KAIDIS--Coffee-Shop/",
+    "kind": "web"
   },
   {
     "slug": "movie",
@@ -478,7 +640,8 @@ const PROJECTS = [
     ],
     "video": "media/movie/video.mp4",
     "vkind": "recording",
-    "live": "https://scarface96.github.io/movie-app/"
+    "live": "https://scarface96.github.io/movie-app/",
+    "kind": "web"
   },
   {
     "slug": "weather",
@@ -514,7 +677,8 @@ const PROJECTS = [
     ],
     "video": "media/weather/video.mp4",
     "vkind": "recording",
-    "live": "https://scarface96.github.io/weather-react-app/"
+    "live": "https://scarface96.github.io/weather-react-app/",
+    "kind": "web"
   },
   {
     "slug": "airbnb",
@@ -552,7 +716,8 @@ const PROJECTS = [
     "video": "media/airbnb/video.mp4",
     "vkind": "reel",
     "bi": "https://github.com/Scarface96/AirBnB-Listing-Analysis-Review/blob/main/bi/README.md",
-    "biLabel": "Tableau & Power BI guide"
+    "biLabel": "Tableau & Power BI guide",
+    "kind": "data"
   },
   {
     "slug": "restaurant",
@@ -591,7 +756,8 @@ const PROJECTS = [
     "vkind": "recording",
     "live": "https://scarface96.github.io/Restaurant-Order-Analysis/",
     "bi": "https://github.com/Scarface96/Restaurant-Order-Analysis/blob/main/bi/README.md",
-    "biLabel": "Tableau & Power BI kit"
+    "biLabel": "Tableau & Power BI kit",
+    "kind": "data"
   },
   {
     "slug": "covid",
@@ -630,7 +796,8 @@ const PROJECTS = [
     "vkind": "recording",
     "live": "https://scarface96.github.io/covid-project/",
     "bi": "https://github.com/Scarface96/covid-project/blob/main/bi/README.md",
-    "biLabel": "Tableau & Power BI kit"
+    "biLabel": "Tableau & Power BI kit",
+    "kind": "data"
   },
   {
     "slug": "ecommerce",
@@ -660,7 +827,8 @@ const PROJECTS = [
       }
     ],
     "video": "media/ecommerce/video.mp4",
-    "vkind": "reel"
+    "vkind": "reel",
+    "kind": "web"
   },
   {
     "slug": "payroll",
@@ -683,7 +851,8 @@ const PROJECTS = [
       }
     ],
     "video": "media/payroll/video.mp4",
-    "vkind": "reel"
+    "vkind": "reel",
+    "kind": "web"
   },
   {
     "slug": "todo",
@@ -706,7 +875,8 @@ const PROJECTS = [
       }
     ],
     "video": "media/todo/video.mp4",
-    "vkind": "reel"
+    "vkind": "reel",
+    "kind": "web"
   },
   {
     "slug": "weatherweb",
@@ -730,7 +900,8 @@ const PROJECTS = [
       }
     ],
     "video": "media/weatherweb/video.mp4",
-    "vkind": "reel"
+    "vkind": "reel",
+    "kind": "web"
   },
   {
     "slug": "burger",
@@ -760,7 +931,8 @@ const PROJECTS = [
       }
     ],
     "video": "media/burger/video.mp4",
-    "vkind": "reel"
+    "vkind": "reel",
+    "kind": "web"
   },
   {
     "slug": "lusagi",
@@ -790,7 +962,8 @@ const PROJECTS = [
       }
     ],
     "video": "media/lusagi/video.mp4",
-    "vkind": "reel"
+    "vkind": "reel",
+    "kind": "web"
   },
   {
     "slug": "bmi",
@@ -820,7 +993,8 @@ const PROJECTS = [
     ],
     "video": "media/bmi/video.mp4",
     "vkind": "recording",
-    "live": "https://scarface96.github.io/bmi-calculator/"
+    "live": "https://scarface96.github.io/bmi-calculator/",
+    "kind": "web"
   },
   {
     "slug": "clock",
@@ -843,7 +1017,8 @@ const PROJECTS = [
       }
     ],
     "video": "media/clock/video.mp4",
-    "vkind": "reel"
+    "vkind": "reel",
+    "kind": "web"
   },
   {
     "slug": "squid",
@@ -872,7 +1047,8 @@ const PROJECTS = [
       }
     ],
     "video": "media/squid/video.mp4",
-    "vkind": "reel"
+    "vkind": "reel",
+    "kind": "game"
   },
   {
     "slug": "adventure",
@@ -893,7 +1069,8 @@ const PROJECTS = [
       }
     ],
     "video": "media/adventure/video.mp4",
-    "vkind": "reel"
+    "vkind": "reel",
+    "kind": "game"
   },
   {
     "slug": "rps",
@@ -914,6 +1091,7 @@ const PROJECTS = [
       }
     ],
     "video": "media/rps/video.mp4",
-    "vkind": "reel"
+    "vkind": "reel",
+    "kind": "game"
   }
 ];

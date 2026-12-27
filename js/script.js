@@ -11,8 +11,12 @@
   const isDark = () => root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : mqDark.matches;
   $('#themeBtn').addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('tm-theme', next); } catch(e){}
+    const apply = () => { root.setAttribute('data-theme', next); try { localStorage.setItem('tm-theme', next); } catch(e){} };
+    if (reduce || !document.startViewTransition) return apply();
+    // the new theme opens like an iris from the button
+    const b = $('#themeBtn').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(apply).ready.then(() => root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`]}, {duration:650, easing:'cubic-bezier(.3,.6,.2,1)', pseudoElement:'::view-transition-new(root)'})).catch(() => {});
   });
 
   /* ---------- Mobile menu ---------- */
@@ -44,12 +48,15 @@
     const so = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting){ $$('.nav-links a').forEach(a => a.classList.remove('active')); navMap[e.target.id] && navMap[e.target.id].classList.add('active'); }
     }), {rootMargin:'-45% 0px -50% 0px'});
-    ['about','experience','ops','live','reel','work','toolkit','contact'].forEach(id => { const el = document.getElementById(id); if (el) so.observe(el); });
+    ['play','about','experience','ops','live','reel','work','toolkit','contact'].forEach(id => { const el = document.getElementById(id); if (el) so.observe(el); });
 
     /* gentle lift-in for blocks below the fold (visible at rest, transform only) */
     if (!reduce){
       const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.remove('pre'); ro.unobserve(e.target); } }), {threshold:.12});
       $$('.reveal').forEach(el => { if (el.getBoundingClientRect().top > innerHeight){ el.classList.add('pre'); ro.observe(el); } });
+      /* section queries type themselves in */
+      const qo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.replace('type', 'typed'); qo.unobserve(e.target); } }), {rootMargin:'0px 100% 0px 100%', threshold:0});
+      $$('main .sql, section .sql').forEach(el => { if (el.getBoundingClientRect().top > innerHeight){ el.classList.add('type'); qo.observe(el); } });
     }
   }
 
@@ -90,7 +97,7 @@
 
   /* ---------- Hero scatter (Fig. 1) ---------- */
   const frame = $('#figFrame'), cv = $('#scatter'), ctx = cv.getContext('2d'), ro = $('#readout');
-  let W = 0, H = 0, dpr = 1, pts = [], fit = {a:0,b:0,r:0}, t0 = performance.now(), mouse = null, running = true, colors = {};
+  let W = 0, H = 0, dpr = 1, pts = [], fit = {a:0,b:0,r:0}, t0 = performance.now(), mouse = null, running = true, colors = {}, game = null;
   const PAD = {l:34, r:16, t:34, b:26};
   function readColors(){
     const cs = getComputedStyle(root);
@@ -114,8 +121,7 @@
     const b = (n*sxy - sx*sy) / (n*sxx - sx*sx), a = (sy - b*sx) / n;
     const rr = (n*sxy - sx*sy) / Math.sqrt((n*sxx - sx*sx) * (n*syy - sy*sy));
     fit = {a, b, r: rr};
-    $('#figN').textContent = 'n = ' + n;
-    $('#figR').textContent = 'r = ' + rr.toFixed(2);
+    if (!game){ $('#figN').textContent = 'n = ' + n; $('#figR').textContent = 'r = ' + rr.toFixed(2); }
     if (reduce) pts.forEach(p => { p.x = p.tx; p.y = p.ty; });
   }
   function size(){
@@ -124,14 +130,11 @@
     W = rect.width; H = rect.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    build();
+    build(); if (game) place();
   }
   const px = x => PAD.l + x * (W - PAD.l - PAD.r);
   const py = y => H - PAD.b - y * (H - PAD.t - PAD.b);
-  function draw(now){
-    const el = now - t0;
-    ctx.clearRect(0, 0, W, H);
-    // grid + ticks
+  function axes(){
     ctx.lineWidth = 1; ctx.font = '9px ' + getComputedStyle(root).getPropertyValue('--f-mono');
     ctx.fillStyle = colors['--ink-soft']; ctx.textBaseline = 'middle';
     for (let i = 0; i <= 4; i++){
@@ -143,6 +146,12 @@
       ctx.textAlign = 'right'; ctx.fillText(v.toFixed(2).replace(/^0/,''), PAD.l - 6, gy);
       ctx.textAlign = 'center'; ctx.fillText(v.toFixed(2).replace(/^0/,''), gx, H - PAD.b + 13);
     }
+  }
+  function draw(now){
+    if (game){ drawGame(now); return; }
+    const el = now - t0;
+    ctx.clearRect(0, 0, W, H);
+    axes();
     const mx = mouse ? mouse.x : -999, my = mouse ? mouse.y : -999, R = Math.max(54, Math.min(86, W * .13));
     let inLens = 0;
     // points
@@ -197,6 +206,7 @@
   new MutationObserver(readColors).observe(root, {attributes:true, attributeFilter:['data-theme']});
   mqDark.addEventListener && mqDark.addEventListener('change', readColors);
   const setMouse = e => {
+    if (game) return;
     const r = frame.getBoundingClientRect();
     mouse = {x: e.clientX - r.left, y: e.clientY - r.top}; ro.classList.add('on');
   };
@@ -204,6 +214,53 @@
   frame.addEventListener('pointerdown', setMouse);
   frame.addEventListener('pointerleave', () => { mouse = null; ro.classList.remove('on'); });
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { running = es[0].isIntersecting; }).observe(frame);
+
+  /* ---------- Fig. 1 as a game: draw your own line, then compare it with least squares ---------- */
+  const fitL = $('#fitL'), fitR = $('#fitR'), fitGo = $('#fitGo'), fitNew = $('#fitNew'), figText = $('#figText'), IDLE = figText.textContent;
+  let round = 0;
+  function r2(a, b){ let e = 0, t = 0; const my = game.data.reduce((s, p) => s + p.y, 0) / game.data.length; game.data.forEach(p => { e += (p.y - a - b * p.x) ** 2; t += (p.y - my) ** 2; }); return 1 - e / t; }
+  function deal(){
+    const r = rng((Date.now() + round++ * 7919) | 0), slope = (r() < .5 ? -1 : 1) * (.25 + r() * .5), mid = .4 + r() * .2, noise = .07 + r() * .06, data = [];
+    for (let i = 0; i < 48; i++){ const x = .03 + r() * .94; data.push({x, y: Math.max(.02, Math.min(.98, mid + slope * (x - .5) + gauss(r) * noise))}); }
+    const n = data.length, S = f => data.reduce((s, p) => s + f(p), 0), sx = S(p => p.x), sy = S(p => p.y), b = (n * S(p => p.x * p.y) - sx * sy) / (n * S(p => p.x * p.x) - sx * sx);
+    game = {data, l: .5, r: .5, a: (sy - b * sx) / n, b, born: performance.now(), done: 0};
+    mouse = null; ro.classList.remove('on'); frame.classList.add('gaming');
+    fitL.hidden = fitR.hidden = false; fitNew.hidden = true; fitGo.textContent = 'Check my line';
+    $('#figN').textContent = 'n = ' + n; $('#figR').textContent = 'your turn';
+    figText.textContent = 'Drag the two handles until the line fits the points.'; place();
+  }
+  function place(){
+    if (!game) return;
+    [[fitL, 0, 'l'], [fitR, 1, 'r']].forEach(([h, x, k]) => { h.style.left = px(x) + 'px'; h.style.top = py(game[k]) + 'px'; h.setAttribute('aria-valuenow', Math.round(game[k] * 100)); });
+  }
+  function check(){
+    const best = r2(game.a, game.b), yours = r2(game.l, game.r - game.l), miss = best - yours;
+    game.done = performance.now(); fitL.hidden = fitR.hidden = true; fitNew.hidden = false; fitGo.textContent = 'Back to the figure';
+    $('#figR').textContent = 'best R² = ' + best.toFixed(2);
+    const verdict = miss < .01 ? 'You matched it. Nobody can do better: least squares is the best straight line there is.' : miss < .05 ? 'Very close.' : miss < .2 ? 'Not bad.' : 'The regression wins this one.';
+    figText.textContent = `Your line: R² ${yours < 0 ? 'below 0' : yours.toFixed(2)}. Least squares: ${best.toFixed(2)}. ${verdict}`;
+  }
+  function endGame(){ game = null; frame.classList.remove('gaming'); fitL.hidden = fitR.hidden = true; fitNew.hidden = true; fitGo.textContent = 'Can you beat the regression?'; figText.textContent = IDLE; $('#figN').textContent = 'n = ' + pts.length; $('#figR').textContent = 'r = ' + fit.r.toFixed(2); }
+  fitGo.addEventListener('click', () => { if (!game){ deal(); fitL.focus({preventScroll:true}); } else if (!game.done) check(); else endGame(); });
+  fitNew.addEventListener('click', () => { deal(); fitL.focus({preventScroll:true}); });
+  [[fitL, 'l'], [fitR, 'r']].forEach(([h, k]) => {
+    const set = v => { game[k] = Math.max(0, Math.min(1, v)); place(); };
+    h.addEventListener('pointerdown', e => { h.setPointerCapture(e.pointerId); e.preventDefault(); h.focus({preventScroll:true}); });
+    h.addEventListener('pointermove', e => { if (game && h.hasPointerCapture(e.pointerId)) set((H - PAD.b - (e.clientY - frame.getBoundingClientRect().top)) / (H - PAD.t - PAD.b)); });
+    h.addEventListener('keydown', e => { const d = {ArrowUp:.02, ArrowDown:-.02, PageUp:.1, PageDown:-.1}[e.key]; if (d && game){ e.preventDefault(); set(game[k] + d); } });
+  });
+  function drawGame(now){
+    ctx.clearRect(0, 0, W, H); axes();
+    const g = game, line = (l, r, colour, width, to = 1) => { ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(px(0), py(l)); ctx.lineTo(px(to), py(l + (r - l) * to)); ctx.stroke(); };
+    const p = g.done ? (reduce ? 1 : Math.min(1, (now - g.done) / 900)) : 0, e = 1 - Math.pow(1 - p, 3);
+    g.data.forEach((d, i) => {
+      const t = reduce ? 1 : Math.max(0, Math.min(1, (now - g.born - i * 12) / 380)), x = px(d.x), y = py(d.y);
+      if (p){ ctx.strokeStyle = colors['--amber']; ctx.globalAlpha = .5 * e; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + (py(g.l + (g.r - g.l) * d.x) - y) * e); ctx.stroke(); ctx.globalAlpha = 1; }
+      ctx.fillStyle = colors['--teal']; ctx.beginPath(); ctx.arc(x, y, 4 * (1 - Math.pow(1 - t, 3)), 0, 6.283); ctx.fill();
+    });
+    line(g.l, g.r, colors['--amber'], 3);
+    if (p) line(g.a, g.a + g.b, colors['--ink'], 2.5, e);
+  }
 
   /* ---------- Project media: autoplay in view ---------- */
   /* PROJECTS is defined in js/projects.js */
@@ -232,7 +289,9 @@
     mediaBoxes.forEach(b => b.closest('.card').addEventListener('mouseenter', () => playBox(b)));
   }
   $$('.card').forEach(c => {
-    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 5 + 'deg'); c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 5 + 'deg'); });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
   });
 
   /* ---------- Case viewer ---------- */
@@ -289,6 +348,7 @@
     }
     $('.lb-btn[data-close]', lb).focus({preventScroll:true});
   }
+  window.TMView = slug => openViewer(slug); // used by the SQL console and the skills
   function closeViewer(){
     $$('video', stage).forEach(v => v.pause());
     lb.hidden = true; document.body.classList.remove('lb-open');

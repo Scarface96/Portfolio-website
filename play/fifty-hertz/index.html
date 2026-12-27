@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fifty Hertz</title>
+<meta name="description" content="A browser game about keeping a city's power grid at 50 hertz for one day.">
+<link rel="canonical" href="https://scarface96.github.io/fifty-hertz/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f4a50">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f6efdc'/%3E%3Cpath d='M16 18 22 6' stroke='%23c93218' stroke-width='3'/%3E%3Ccircle cx='16' cy='18' r='3' fill='%23123c42'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-state="good">
+<header>
+  <h1>Fifty Hertz</h1>
+  <p><span id="day-name"></span></p>
+  <nav aria-label="Shift controls">
+    <fieldset id="speeds"><legend>Speed</legend>
+      <label><input type="radio" name="speed" id="speed-half" value="0.5"><span>½×</span></label>
+      <label><input type="radio" name="speed" id="speed-one" value="1" checked><span>1×</span></label>
+      <label><input type="radio" name="speed" id="speed-two" value="2"><span>2×</span></label>
+    </fieldset>
+    <button type="button" id="hum" aria-pressed="false">Hum</button>
+    <button type="button" id="new">New shift</button>
+    <button type="button" id="play" class="main">Start</button>
+  </nav>
+</header>
+<main>
+  <div class="view">
+    <canvas id="city" role="img" aria-label="The city and its power plants. Districts without power go dark."></canvas>
+    <time id="clock">05:00</time>
+    <p id="news" role="status"></p>
+  </div>
+  <section id="districts" aria-label="Districts. Press one to switch its power off or on."></section>
+  <div class="desk">
+    <section class="dial" aria-label="Grid frequency">
+      <svg viewBox="-104 -104 208 132" aria-hidden="true">
+        <path class="face" d="M-98 12A99 99 0 1 1 98 12L82 26H-82Z"/>
+        <path class="band" stroke-width="9" d="M-28.4 -78A83 83 0 0 1 28.4 -78"/>
+        <g id="ticks"></g>
+        <g id="needle"><path d="M-3 12-1.2-84h2.4L3 12Z"/></g>
+        <circle r="8"/>
+      </svg>
+      <p><b id="hz">50.00</b> Hz</p>
+      <p id="advice">Steady</p>
+      <dl><div><dt>City needs</dt><dd id="demand"></dd></div><div><dt>Sun + wind</dt><dd id="free"></dd></div></dl>
+    </section>
+    <section id="levers" aria-label="Power plants"></section>
+    <section class="plan" aria-label="Forecast">
+      <h2>What your plants must cover today</h2>
+      <div class="plot"><canvas id="plan" role="img" aria-label="Forecast of the power your plants must supply from 5:00 to midnight, with what they have supplied so far."></canvas></div>
+      <p>The field is the forecast after sun and wind. <em>The red line is what you made.</em></p>
+    </section>
+  </div>
+</main>
+<dialog id="panel" aria-labelledby="panel-title">
+  <form method="dialog">
+    <h2 id="panel-title">Keep the city at 50 hertz</h2>
+    <div id="brief">
+      <p>You have the control desk from 5:00 to midnight. When supply matches demand, the needle sits at 50. Too little power and it falls; too much and it climbs. Past 47.5 or 52.5 the whole grid goes down.</p>
+      <ul>
+        <li><b>Coal</b> is slow, so move it an hour before you need it.</li>
+        <li><b>Hydro</b> and the <b>battery</b> are fast but run out.</li>
+        <li><b>Gas</b> is quick and expensive.</li>
+        <li>In trouble, press a <b>district</b> to switch it off for a while.</li>
+      </ul>
+    </div>
+    <div id="result" hidden>
+      <p class="score"><b id="score"></b><span id="score-note"></span></p>
+      <ul id="bars"></ul>
+    </div>
+    <fieldset id="days"><legend>Choose a day</legend></fieldset>
+    <button type="submit" id="go" class="main">Start the shift</button>
+    <p class="fine">Every plant, price and demand figure is made up. The physics is simplified.</p>
+  </form>
+</dialog>
+<noscript>This game needs JavaScript.</noscript>
+<script>
+// A dropped connection can lose one of the script files. Try once more, then say so.
+function lost() {
+  let again = true;
+  try { again = !sessionStorage.getItem('retried'); sessionStorage.setItem('retried', '1'); } catch { again = false; }
+  if (again) return location.reload();
+  const note = document.createElement('p');
+  note.textContent = 'Part of this page didn’t load. Check your connection and reload.';
+  note.style.cssText = 'position:fixed;inset:0 0 auto;z-index:9;margin:0;padding:14px;background:#fff;color:#111;text-align:center';
+  document.body.append(note);
+}
+function loaded() { try { sessionStorage.removeItem('retried'); } catch { /* nothing to clear */ } }
+</script>
+<script type="module" src="js/main.js" onerror="lost()" onload="loaded()"></script>
+</body>
+</html>
